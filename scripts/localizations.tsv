@@ -1,0 +1,71 @@
+key	en	de	ar	fr	es
+home	Home	Start	الرئيسية	Accueil	Inicio
+stats	Progress	Fortschritt	التقدم	Progression	Progreso
+settings	Settings	Einstellungen	الإعدادات	Réglages	Ajustes
+headline	How well do you know the world?	Wie gut kennst du die Welt?	ما مدى معرفتك بالعالم؟	Connaissez-vous bien le monde ?	¿Cuánto conoces el mundo?
+subtitle	Five clues. One country. A new challenge every day.	Fünf Hinweise. Ein Land. Jeden Tag eine neue Herausforderung.	خمسة أدلة. بلد واحد. تحدٍ جديد كل يوم.	Cinq indices. Un pays. Un nouveau défi chaque jour.	Cinco pistas. Un país. Un reto nuevo cada día.
+daily	Daily challenge	Tagesrätsel	تحدي اليوم	Défi du jour	Reto diario
+dailyDesc	Same mystery for everyone. Guess before the fifth clue.	Dasselbe Rätsel für alle. Rate vor dem fünften Hinweis.	اللغز نفسه للجميع. خمّن قبل الدليل الخامس.	Le même mystère pour tous. Devinez avant le cinquième indice.	El mismo misterio para todos. Adivina antes de la quinta pista.
+playDaily	Play today's challenge	Heutiges Rätsel spielen	العب تحدي اليوم	Jouer le défi du jour	Jugar el reto de hoy
+viewResult	View today's result	Heutiges Ergebnis	نتيجة اليوم	Voir le résultat du jour	Ver resultado de hoy
+dailyDone	Today's challenge is complete.	Das Tagesrätsel ist geschafft.	اكتمل تحدي اليوم.	Défi du jour terminé.	Reto de hoy completado.
+practice	Practice	Üben	تدريب	Entraînement	Práctica
+practiceDesc	Explore countries at your own pace.	Entdecke Länder in deinem Tempo.	اكتشف البلدان على راحتك.	Découvrez les pays à votre rythme.	Explora países a tu ritmo.
+playPractice	Start free practice	Kostenlos üben	ابدأ التدريب المجاني	S’entraîner gratuitement	Empezar práctica gratis
+bonus	Bonus expedition	Bonus-Expedition	رحلة إضافية	Expédition bonus	Expedición extra
+bonusDesc	An optional extra challenge with no effect on daily scores.	Eine freiwillige Zusatzrunde ohne Einfluss auf das Tagesergebnis.	تحدٍ إضافي اختياري لا يؤثر في نتيجة اليوم.	Un défi facultatif sans effet sur les scores quotidiens.	Un reto opcional que no afecta al resultado diario.
+watchBonus	Watch an ad for one bonus round	Werbung für eine Bonusrunde ansehen	شاهد إعلاناً مقابل جولة إضافية	Regarder une pub pour un défi bonus	Ver un anuncio para una ronda extra
+playBonus	Play bonus expedition	Bonus-Expedition spielen	ابدأ الرحلة الإضافية	Jouer l’expédition bonus	Jugar expedición extra
+adUnavailable	An ad isn't available right now. Free practice is still open.	Derzeit keine Werbung verfügbar. Du kannst kostenlos weiterüben.	لا يتوفر إعلان الآن. التدريب المجاني متاح.	Aucune publicité disponible. L’entraînement reste gratuit.	No hay anuncios disponibles. La práctica gratis sigue abierta.
+resume	Resume round	Runde fortsetzen	تابع الجولة	Reprendre la partie	Continuar ronda
+allWorld	All regions	Alle Regionen	كل المناطق	Toutes les régions	Todas las regiones
+AF	Africa	Afrika	أفريقيا	Afrique	África
+AS	Asia	Asien	آسيا	Asie	Asia
+EU	Europe	Europa	أوروبا	Europe	Europa
+NA	North America	Nordamerika	أمريكا الشمالية	Amérique du Nord	América del Norte
+SA	South America	Südamerika	أمريكا الجنوبية	Amérique du Sud	América del Sur
+OC	Oceania	Ozeanien	أوقيانوسيا	Océanie	Oceanía
+clue	Clue %d of 5	Hinweis %d von 5	الدليل %d من 5	Indice %d sur 5	Pista %d de 5
+continent	CONTINENT	KONTINENT	القارة	CONTINENT	CONTINENTE
+language	LISTED LANGUAGE	VERBREITETE SPRACHE	لغة مدرجة	LANGUE RÉPERTORIÉE	IDIOMA REGISTRADO
+currency	CURRENCY	WÄHRUNG	العملة	DEVISE	MONEDA
+capital	CAPITAL	HAUPTSTADT	العاصمة	CAPITALE	CAPITAL
+flag	FLAG	FLAGGE	العلم	DRAPEAU	BANDERA
+question	Which country is it?	Welches Land ist es?	ما هذا البلد؟	Quel est ce pays ?	¿Qué país es?
+nextClue	Reveal next clue	Nächsten Hinweis zeigen	اكشف الدليل التالي	Voir l’indice suivant	Revelar siguiente pista
+revealAnswer	Reveal answer	Lösung zeigen	اكشف الإجابة	Voir la réponse	Revelar respuesta
+wrong	Not quite — try the next clue.	Nicht ganz — probiere den nächsten Hinweis.	ليست الإجابة — جرّب الدليل التالي.	Pas tout à fait — essayez l’indice suivant.	No exactamente; prueba la siguiente pista.
+skipped	One more clue revealed.	Ein weiterer Hinweis wurde angezeigt.	تم كشف دليل آخر.	Un indice de plus a été révélé.	Una pista más revelada.
+answerTitle	Mystery solved!	Rätsel gelöst!	تم حل اللغز!	Mystère résolu !	¡Misterio resuelto!
+answerMissed	Now you know!	Jetzt weißt du es!	الآن عرفت الإجابة!	Vous le savez maintenant !	¡Ya lo sabes!
+score	Score	Punkte	النقاط	Score	Puntuación
+points	%d points	%d Punkte	%d نقطة	%d points	%d puntos
+nextPractice	Play another practice round	Noch eine Übungsrunde	جولة تدريب أخرى	Faire une autre partie	Jugar otra ronda de práctica
+share	Share my score	Ergebnis teilen	شارك نتيجتي	Partager mon score	Compartir mi resultado
+shareInvite	Can you solve today's country? GeoSprint	Errätst du das heutige Land? GeoSprint	هل تستطيع تخمين بلد اليوم؟ GeoSprint	Saurez-vous deviner le pays du jour ? GeoSprint	¿Puedes adivinar el país de hoy? GeoSprint
+streak	Day streak	Tages-Serie	أيام متتالية	Série de jours	Racha de días
+solved	Countries discovered	Entdeckte Länder	البلدان المكتشفة	Pays découverts	Países descubiertos
+rounds	Practice rounds	Übungsrunden	جولات التدريب	Parties d’entraînement	Rondas de práctica
+total	Total points	Gesamtpunkte	مجموع النقاط	Total de points	Puntos totales
+history	Recent daily challenges	Letzte Tagesrätsel	تحديات الأيام الأخيرة	Défis quotidiens récents	Retos diarios recientes
+historyEmpty	Play today's challenge to start your history.	Spiele das Tagesrätsel, um deinen Verlauf zu beginnen.	العب تحدي اليوم لبدء سجلك.	Jouez le défi du jour pour commencer votre historique.	Juega el reto de hoy para empezar tu historial.
+learn	Country facts	Länderwissen	حقائق عن البلد	Faits sur le pays	Datos del país
+close	Close	Schließen	إغلاق	Fermer	Cerrar
+back	Back	Zurück	رجوع	Retour	Atrás
+uiLanguage	App language	App-Sprache	لغة التطبيق	Langue de l’application	Idioma de la app
+privacy	Privacy policy	Datenschutzerklärung	سياسة الخصوصية	Politique de confidentialité	Política de privacidad
+support	Support	Support	الدعم	Assistance	Soporte
+credits	Country data: GeoNames (CC BY 4.0)	Länderdaten: GeoNames (CC BY 4.0)	بيانات البلدان: GeoNames (CC BY 4.0)	Données pays : GeoNames (CC BY 4.0)	Datos de países: GeoNames (CC BY 4.0)
+reset	Reset progress	Fortschritt zurücksetzen	إعادة تعيين التقدم	Réinitialiser la progression	Restablecer progreso
+resetMessage	This clears your scores and streak on this device.	Deine Punkte und Serie auf diesem Gerät werden gelöscht.	يؤدي هذا إلى حذف نقاطك وسلسلتك على هذا الجهاز.	Cela efface vos scores et séries sur cet appareil.	Esto borra tus puntos y racha en este dispositivo.
+cancel	Cancel	Abbrechen	إلغاء	Annuler	Cancelar
+ads	Advertising preferences	Werbeeinstellungen	تفضيلات الإعلانات	Préférences publicitaires	Preferencias de publicidad
+adultAds	I'm 18 or older; enable ads	Ich bin mindestens 18; Werbung erlauben	عمري 18 عاماً أو أكثر؛ تفعيل الإعلانات	J’ai 18 ans ou plus ; activer les publicités	Tengo 18 años o más; activar anuncios
+adsOff	Play without enabling ads	Ohne Werbung aktivieren spielen	العب دون تفعيل الإعلانات	Jouer sans activer les publicités	Jugar sin activar anuncios
+adsInfo	All core rounds are free. Advertising is optional for adults. Change your choice here at any time.	Alle Hauptrunden sind kostenlos. Werbung ist für Erwachsene freiwillig. Ändere deine Wahl jederzeit.	كل الجولات الأساسية مجانية. الإعلانات اختيارية للبالغين. غيّر اختيارك في أي وقت.	Toutes les parties principales sont gratuites. La publicité est facultative pour les adultes. Modifiez votre choix à tout moment.	Todas las rondas principales son gratis. La publicidad es opcional para adultos. Cambia tu elección cuando quieras.
+privacyOptions	Ad privacy choices	Datenschutzoptionen für Werbung	خيارات خصوصية الإعلانات	Choix de confidentialité publicitaire	Opciones de privacidad de anuncios
+adLabel	Advertisement	Werbung	إعلان	Publicité	Publicidad
+errorPack	Unable to load quiz data. Please reopen the app.	Rätseldaten konnten nicht geladen werden. Bitte öffne die App erneut.	تعذر تحميل بيانات الاختبار. يرجى إعادة فتح التطبيق.	Impossible de charger les données. Rouvrez l’application.	No se pudieron cargar los datos. Vuelve a abrir la app.
+found	Found	Entdeckt	مكتشف	Découvert	Descubierto
+noResult	No result yet	Noch kein Ergebnis	لا توجد نتيجة بعد	Pas encore de résultat	Aún no hay resultado
+roundLearn	Every round adds to your world knowledge.	Jede Runde erweitert dein Weltwissen.	كل جولة توسّع معرفتك بالعالم.	Chaque partie enrichit vos connaissances du monde.	Cada ronda amplía tu conocimiento del mundo.
