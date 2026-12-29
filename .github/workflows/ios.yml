@@ -25,7 +25,7 @@ jobs:
       - name: Choose iPhone
         id: sim
         run: |
-          SIM=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for k,v in json.load(sys.stdin)["devices"].items() for d in v if "iOS-26" in k and d.get("isAvailable") and d["name"].startswith("iPhone")))')
+          SIM=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for k,v in json.load(sys.stdin)["devices"].items() for d in v if "iOS-26" in k and d.get("isAvailable") and d["name"] == "iPhone 17 Pro Max"))')
           echo "id=$SIM" >> "$GITHUB_OUTPUT"
           xcrun simctl boot "$SIM" || true
           xcrun simctl bootstatus "$SIM" -b
