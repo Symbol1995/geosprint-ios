@@ -25,7 +25,7 @@
 	<key>NSUserTrackingUsageDescription</key>
 	<string>Allow the advertising identifier to measure ads across apps and websites. You can play every quiz without allowing tracking.</string>
 	<key>GeoLiveAdsEnabled</key>
-	<false/>
+	<true/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>SKAdNetworkItems</key>
