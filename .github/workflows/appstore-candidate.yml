@@ -21,7 +21,7 @@ concurrency:
 jobs:
   upload:
     if: ${{ github.repository == 'Symbol1995/geosprint-ios' && github.ref == 'refs/heads/main' && github.actor == 'Symbol1995' && inputs.consent_and_privacy_verified }}
-    runs-on: macos-15-intel
+    runs-on: macos-15
     timeout-minutes: 45
     env:
       BUILD_NUMBER: ${{ inputs.build_number }}
@@ -42,7 +42,7 @@ jobs:
           xcodebuild -version
           xcodebuild -help > "$RUNNER_TEMP/xcode-help.txt" 2>&1
           grep -q 'testFlightInternalTestingOnly' "$RUNNER_TEMP/xcode-help.txt"
-          brew install xcodegen
+          command -v xcodegen >/dev/null || brew install xcodegen
       - name: Generate project and resolve dependencies
         shell: bash
         run: |
