@@ -22,6 +22,8 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-7744346422044001~1051811766</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>Allow the advertising identifier to measure ads across apps and websites. You can play every quiz without allowing tracking.</string>
 	<key>GeoLiveAdsEnabled</key>
 	<false/>
 	<key>LSRequiresIPhoneOS</key>

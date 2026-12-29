@@ -41,6 +41,11 @@ import UIKit
         if let stored = progress.practiceInProgress, !stored.finished { round = stored }
         else if let stored = progress.dailyInProgress, !stored.finished, stored.day == today { round = stored }
         if screenshotMode { adChoice = "off"; progress = Progress(); round = nil; language = AppLanguage(rawValue: ProcessInfo.processInfo.arguments.drop(while: { $0 != "-language" }).dropFirst().first ?? "en") ?? .en }
+        #if DEBUG && targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("-testEEAConsent") {
+            adChoice = "unset"; progress = Progress(); round = nil; language = .en
+        }
+        #endif
     }
     func refreshDay() { today = QuizPack.day(clock.now) }
     func save() { if let data = try? JSONEncoder().encode(progress) { defaults.set(data, forKey: "progress-v1") } }

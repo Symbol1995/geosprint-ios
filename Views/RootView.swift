@@ -35,7 +35,7 @@ struct RootView: View {
         .onChange(of: store.screen) { _, screen in
             if screen == .result && store.round?.mode == .practice && store.adultsEnabled { Task { await ads.prefetchInterstitial() } }
             if screen == .home && !reviewPrompted && !store.screenshotMode && store.progress.results.filter({$0.points > 0}).count >= 5 && !ads.busy { reviewPrompted = true; requestReview() }
-        }.onChange(of: scenePhase) { _, phase in if phase == .active { store.refreshDay() } }
+        }.onChange(of: scenePhase) { _, phase in if phase == .active { store.refreshDay(); ads.refreshTrackingChoice() } }
             .alert(l.text("reset"), isPresented: $showReset) {
                 Button(l.text("cancel"), role: .cancel) { }
                 Button(l.text("reset"), role: .destructive) { store.resetProgress() }
@@ -79,9 +79,11 @@ struct RootView: View {
                     Label(l.text("bonus"), systemImage: "sparkles").font(.title3.bold()).foregroundStyle(Theme.gold)
                     Text(l.text("bonusDesc")).font(.subheadline).foregroundStyle(Theme.muted)
                     if store.progress.bonusCredits > 0 { Button(l.text("playBonus")) { store.openPractice(bonus: true) }.buttonStyle(PrimaryButton(accent: Theme.gold)) }
-                    else if store.adultsEnabled { Button(l.text("watchBonus")) { Task { if !(await ads.showRewarded { store.grantBonus() }) { showAdUnavailable = true } } }.buttonStyle(SecondaryButton()).disabled(ads.busy).opacity(ads.busy ? 0.6 : 1) }
-                    else if store.adChoice == "unset" { Button(l.text("ads")) { showAdChoice = true }.buttonStyle(SecondaryButton()) }
-                    else { Text(l.text("practiceDesc")).font(.caption).foregroundStyle(Theme.muted) }
+                    else if store.adultsEnabled && ads.canRequest { Button(l.text("watchBonus")) { Task { if !(await ads.showRewarded { store.grantBonus() }) { showAdUnavailable = true } } }.buttonStyle(SecondaryButton()).disabled(ads.busy).opacity(ads.busy ? 0.6 : 1) }
+                    // Same bonus gameplay is available without granting ATT,
+                    // allowing ads, or encountering ad inventory/no-fill.
+                    if store.progress.bonusCredits == 0 { Button(l.text("playBonus")) { store.grantBonus(); store.openPractice(bonus: true) }.buttonStyle(SecondaryButton()).accessibilityIdentifier("freeBonus") }
+                    if store.adChoice == "unset" { Button(l.text("ads")) { showAdChoice = true }.buttonStyle(SecondaryButton()) }
                 }.card()
             }
         }
@@ -158,7 +160,7 @@ struct RootView: View {
                 ForEach(store.progress.results.sorted { $0.day > $1.day }.prefix(14),id:\.day) { r in HStack { Text(dayText(r.day)).font(.subheadline); Spacer(); Text(r.grid).font(.caption); Text("\(r.points)/5").font(.caption.bold()).foregroundStyle(Theme.gold) }.accessibilityElement(children:.combine) }
             }.card()
             if store.adultsEnabled && ads.canRequest && width >= 300 && !store.screenshotMode {
-                VStack(spacing: 10) { Text(l.text("adLabel")).font(.caption2).foregroundStyle(Theme.muted); AdaptiveBanner(width: width) }.frame(maxWidth:.infinity).padding(.vertical,26)
+                VStack(spacing: 10) { Text(l.text("adLabel")).font(.caption2).foregroundStyle(Theme.muted); AdaptiveBanner(width: width).id(ads.privacyRevision) }.frame(maxWidth:.infinity).padding(.vertical,26)
             }
         }
     }
@@ -170,7 +172,14 @@ struct RootView: View {
             }.card()
             VStack(alignment:.leading,spacing:12) { Text(l.text("ads")).font(.headline); Text(l.text("adsInfo")).font(.subheadline).foregroundStyle(Theme.muted)
                 Button(l.text("ads")) { showAdChoice = true }.buttonStyle(SecondaryButton())
-                if store.adultsEnabled && ads.privacyOptionsRequired { Button(l.text("privacyOptions")) { Task { await ads.showPrivacyChoices() } }.buttonStyle(SecondaryButton()) }
+                if store.adultsEnabled && ads.privacyOptionsRequired { Button(l.text("privacyOptions")) { Task { await ads.showPrivacyChoices() } }.buttonStyle(SecondaryButton()).accessibilityIdentifier("privacyOptions") }
+                #if DEBUG && targetEnvironment(simulator)
+                if ProcessInfo.processInfo.arguments.contains("-testEEAConsent") {
+                    Text("Test ad mode: " + ads.privacyMode.rawValue).accessibilityIdentifier("testAdMode")
+                    Text("Limited cookie setting: " + String(UserDefaults.standard.integer(forKey: "gad_has_consent_for_cookies"))).accessibilityIdentifier("testCookieSetting")
+                    Text("Test banner: " + ads.bannerID).accessibilityIdentifier("testBannerUnit")
+                }
+                #endif
             }.card()
             VStack(alignment:.leading,spacing:18) {
                 if let url=URL(string:linkBase+"privacy/") { Link(l.text("privacy"),destination:url) }
@@ -183,8 +192,8 @@ struct RootView: View {
     private var adChoiceSheet: some View {
         VStack(alignment:.leading,spacing:18) {
             Text(l.text("ads")).font(.title.bold()); Text(l.text("adsInfo")).foregroundStyle(Theme.muted)
-            Button(l.text("adultAds")) { store.adChoice = "adult"; showAdChoice=false }.buttonStyle(SecondaryButton())
-            Button(l.text("adsOff")) { store.adChoice = "off"; ads.disable(); showAdChoice=false }.buttonStyle(PrimaryButton())
+            Button(l.text("adultAds")) { store.adChoice = "adult"; showAdChoice=false }.buttonStyle(SecondaryButton()).accessibilityIdentifier("adultAds")
+            Button(l.text("adsOff")) { store.adChoice = "off"; ads.disable(); showAdChoice=false }.buttonStyle(PrimaryButton()).accessibilityIdentifier("adsOff")
             Button(l.text("cancel")) { showAdChoice=false }.frame(maxWidth:.infinity).padding(.top,8)
         }.padding(24).presentationDetents([.large]).preferredColorScheme(.dark)
     }

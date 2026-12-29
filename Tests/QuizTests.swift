@@ -2,6 +2,23 @@ import XCTest
 @testable import GeoSprint
 
 final class QuizTests: XCTestCase {
+    func testAdPrivacyPolicyFailsClosedAndRespectsTracking() {
+        for adult in [false, true] {
+            for consent in [false, true] {
+                for regionalNotRequired in [false, true] {
+                    for authorized in [false, true] {
+                        let mode = AdPrivacyPolicy.mode(adultAdsEnabled: adult, consentReady: consent,
+                                                        regionalConsentNotRequired: regionalNotRequired,
+                                                        trackingAuthorized: authorized)
+                        XCTAssertEqual(mode, !adult || !consent ? .off : regionalNotRequired && authorized ? .nonPersonalized : .limited)
+                        XCTAssertEqual(AdPrivacyPolicy.mayRequestTracking(adultAdsEnabled: adult, consentReady: consent,
+                                                                           regionalConsentNotRequired: regionalNotRequired),
+                                       adult && consent && regionalNotRequired)
+                    }
+                }
+            }
+        }
+    }
     func testBundleAndDeterminism() throws {
         let pack = try QuizPack.bundled()
         XCTAssertGreaterThanOrEqual(pack.countries.count, 130)
