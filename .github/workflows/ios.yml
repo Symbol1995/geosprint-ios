@@ -9,7 +9,7 @@ concurrency:
 jobs:
   validation:
     runs-on: macos-15-intel
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Choose an installed supported Xcode
@@ -30,9 +30,24 @@ jobs:
           xcrun simctl boot "$SIM" || true
           xcrun simctl bootstatus "$SIM" -b
       - name: Build and test
-        run: xcodebuild -project GeoSprint.xcodeproj -scheme GeoSprint -destination "id=${{ steps.sim.outputs.id }}" -parallel-testing-enabled NO -resultBundlePath GeoSprintTests.xcresult CODE_SIGNING_ALLOWED=NO test
+        run: xcodebuild -project GeoSprint.xcodeproj -scheme GeoSprint -destination "id=${{ steps.sim.outputs.id }}" -parallel-testing-enabled NO -resultBundlePath GeoSprintTests.xcresult CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" test
       - name: Compile device release
+        if: ${{ !cancelled() && steps.sim.outcome == 'success' }}
         run: xcodebuild -project GeoSprint.xcodeproj -scheme GeoSprint -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+      - name: Export authentic UI screenshots
+        if: always()
+        run: |
+          if [ -d GeoSprintTests.xcresult ]; then
+            mkdir -p screenshots
+            xcrun xcresulttool export attachments --path GeoSprintTests.xcresult --output-path screenshots || true
+          fi
+      - name: UI screenshot attachments
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GeoSprintScreenshots
+          path: screenshots/
+          if-no-files-found: warn
       - name: Test result bundle
         if: always()
         uses: actions/upload-artifact@v4
